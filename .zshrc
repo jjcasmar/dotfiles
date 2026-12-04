@@ -84,8 +84,14 @@ zstyle :omz:plugins:ssh-agent quiet yes
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git tmux vscode ssh-agent)
-ZSH_TMUX_AUTOSTART=true
+plugins=(git tmux vscode)
+# Containers bind-mount ~/.ssh read-only, where this plugin writes its agent cache.
+[[ -f /.dockerenv || -n $REMOTE_CONTAINERS || -n $CODESPACES ]] || plugins+=(ssh-agent)
+if [[ -n $TMUX || -f /.dockerenv || -n $REMOTE_CONTAINERS || -n $CODESPACES ]]; then
+  ZSH_TMUX_AUTOSTART=false
+else
+  ZSH_TMUX_AUTOSTART=true
+fi
 
 source $ZSH/oh-my-zsh.sh
 
@@ -128,4 +134,9 @@ export PATH=$HOME/.local/bin:$PATH
 # opencode
 export PATH=/home/jjcasmar/.opencode/bin:$PATH
 
-eval "$(starship init zsh)"
+# Machine-provided Docker settings (dev boxes); zsh doesn't read /etc/profile.d on its own
+[[ -r /etc/profile.d/docker-host.sh ]] && source /etc/profile.d/docker-host.sh
+
+command -v starship >/dev/null && eval "$(starship init zsh)"
+
+[[ -r ~/.zshrc.local ]] && source ~/.zshrc.local

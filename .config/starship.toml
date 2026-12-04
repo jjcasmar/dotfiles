@@ -1,0 +1,233 @@
+# ~/.config/starship.toml
+# Port of your Powerlevel10k "classic" config:
+# dark-grey bar (238), angled separators, sharp heads, flat tails, 1 line,
+# nerdfont-v3 icons, 24h time.
+
+"$schema" = 'https://starship.rs/config-schema.json'
+
+add_newline = false
+
+# ── Left: os_icon > dir > git ─────────────────────────────────────────────
+format = """
+$os\
+$directory\
+$git_branch\
+$git_commit\
+$git_state\
+$git_status\
+[](fg:238) """
+
+# ── Right: status, duration, jobs, envs, context, time ───────────────────
+# Every module ends with a thin "" separator; time is always last.
+right_format = """
+[](fg:238)\
+$status\
+$cmd_duration\
+$jobs\
+$direnv\
+$python\
+$conda\
+$nodejs\
+$golang\
+$rust\
+$ruby\
+$java\
+$lua\
+$perl\
+$php\
+$scala\
+$haskell\
+$kubernetes\
+$terraform\
+$aws\
+$azure\
+$gcloud\
+$container\
+$nix_shell\
+$username\
+$hostname\
+$time"""
+
+# ── os_icon ───────────────────────────────────────────────────────────────
+[os]
+disabled = false
+format = "[ $symbol ](fg:255 bg:238)[](fg:246 bg:238)"
+
+[os.symbols]
+Arch = ""
+Linux = ""
+
+# ── dir ───────────────────────────────────────────────────────────────────
+[directory]
+format = "[ $path ]($style)[$read_only]($read_only_style)"
+style = "bold fg:39 bg:238"
+read_only = " "
+read_only_style = "fg:178 bg:238"
+truncation_length = 4
+truncate_to_repo = true
+truncation_symbol = "…/"
+# p10k shortened parent dirs to unique prefixes; this is the closest equivalent
+fish_style_pwd_dir_length = 1
+
+# ── vcs (git) ─────────────────────────────────────────────────────────────
+[git_branch]
+symbol = " "
+format = "[](fg:246 bg:238)[ $symbol$branch(:$remote_branch) ](fg:76 bg:238)"
+truncation_length = 32
+truncation_symbol = "…"
+
+[git_commit]
+# Only when HEAD is detached, like p10k's "@abcd1234"
+only_detached = true
+tag_disabled = false
+format = "[](fg:246 bg:238)[ @$hash$tag ](fg:76 bg:238)"
+
+[git_state]
+format = "[$state( $progress_current/$progress_total) ](fg:196 bg:238)"
+
+[git_status]
+# Same order and colors as your my_git_formatter: ⇣⇡ *stash ~conflict +staged !unstaged ?untracked
+format = "$ahead_behind$stashed$conflicted$staged$renamed$modified$deleted$untracked"
+ahead      = "[⇡${count} ](fg:76 bg:238)"
+behind     = "[⇣${count} ](fg:76 bg:238)"
+diverged   = "[⇣${behind_count}⇡${ahead_count} ](fg:76 bg:238)"
+stashed    = "[*${count} ](fg:76 bg:238)"
+conflicted = "[~${count} ](fg:196 bg:238)"
+staged     = "[+${count} ](fg:178 bg:238)"
+renamed    = "[»${count} ](fg:178 bg:238)"
+modified   = "[!${count} ](fg:178 bg:238)"
+deleted    = "[✘${count} ](fg:178 bg:238)"
+untracked  = "[?${count} ](fg:39 bg:238)"
+
+# ── status (exit code) ────────────────────────────────────────────────────
+[status]
+disabled = false
+# Empty success_symbol = hidden on success. Set it to "✔" to always show it,
+# but then you'll also see a "0" after it.
+success_symbol = ""
+symbol = "✘ "
+format = "[ $symbol$status ](fg:160 bg:238)[](fg:246 bg:238)"
+pipestatus = true
+pipestatus_format = "[ ✘ $pipestatus ](fg:160 bg:238)[](fg:246 bg:238)"
+pipestatus_segment_format = "$status"
+pipestatus_separator = "|"
+
+# ── command_execution_time ────────────────────────────────────────────────
+[cmd_duration]
+min_time = 3000
+format = "[ $duration ](fg:248 bg:238)[](fg:246 bg:238)"
+
+# ── background_jobs (icon only, no count) ─────────────────────────────────
+[jobs]
+symbol = ""
+number_threshold = 1000
+symbol_threshold = 1
+format = "[ $symbol ](fg:37 bg:238)[](fg:246 bg:238)"
+
+# ── direnv ────────────────────────────────────────────────────────────────
+[direnv]
+disabled = false
+format = "[ $symbol$loaded ](fg:178 bg:238)[](fg:246 bg:238)"
+
+# ── languages / version managers ──────────────────────────────────────────
+# Starship shows these when you're inside a project of that language
+# (p10k showed them when a non-global version was active).
+[python]
+symbol = " "
+format = "[ ${symbol}${version}( $virtualenv) ](fg:37 bg:238)[](fg:246 bg:238)"
+
+[conda]
+symbol = " "
+ignore_base = true
+format = "[ $symbol$environment ](fg:37 bg:238)[](fg:246 bg:238)"
+
+[nodejs]
+symbol = " "
+format = "[ $symbol$version ](fg:70 bg:238)[](fg:246 bg:238)"
+
+[golang]
+symbol = " "
+format = "[ $symbol$version ](fg:37 bg:238)[](fg:246 bg:238)"
+
+[rust]
+symbol = " "
+format = "[ $symbol$version ](fg:37 bg:238)[](fg:246 bg:238)"
+
+[ruby]
+symbol = " "
+format = "[ $symbol$version ](fg:168 bg:238)[](fg:246 bg:238)"
+
+[java]
+symbol = " "
+format = "[ $symbol$version ](fg:32 bg:238)[](fg:246 bg:238)"
+
+[lua]
+symbol = " "
+format = "[ $symbol$version ](fg:32 bg:238)[](fg:246 bg:238)"
+
+[perl]
+symbol = " "
+format = "[ $symbol$version ](fg:67 bg:238)[](fg:246 bg:238)"
+
+[php]
+symbol = " "
+format = "[ $symbol$version ](fg:99 bg:238)[](fg:246 bg:238)"
+
+[scala]
+symbol = " "
+format = "[ $symbol$version ](fg:160 bg:238)[](fg:246 bg:238)"
+
+[haskell]
+symbol = " "
+format = "[ $symbol$version ](fg:172 bg:238)[](fg:246 bg:238)"
+
+# ── cloud / infra ─────────────────────────────────────────────────────────
+# p10k only showed these while typing kubectl/aws/gcloud/...; Starship can't
+# do that, so kubernetes and gcloud are off to avoid permanent clutter.
+[kubernetes]
+disabled = true
+symbol = "󱃾 "
+format = "[ $symbol$context(/$namespace) ](fg:134 bg:238)[](fg:246 bg:238)"
+
+[terraform]
+symbol = "󱁢 "
+format = "[ $symbol$workspace ](fg:38 bg:238)[](fg:246 bg:238)"
+
+[aws]
+symbol = " "
+format = "[ $symbol$profile( $region) ](fg:208 bg:238)[](fg:246 bg:238)"
+
+[azure]
+symbol = "󰠅 "
+format = "[ $symbol$subscription ](fg:32 bg:238)[](fg:246 bg:238)"
+
+[gcloud]
+disabled = true
+symbol = "󱇶 "
+format = "[ $symbol$project ](fg:32 bg:238)[](fg:246 bg:238)"
+
+# ── toolbox / containers, nix ─────────────────────────────────────────────
+[container]
+symbol = " "
+format = "[ $symbol$name ](fg:178 bg:238)[](fg:246 bg:238)"
+
+[nix_shell]
+symbol = " "
+format = "[ $symbol$state ](fg:74 bg:238)[](fg:246 bg:238)"
+
+# ── context: user@host only when root or over SSH ─────────────────────────
+[username]
+show_always = false
+style_user = "fg:180 bg:238"
+style_root = "bold fg:178 bg:238"
+format = "[ $user]($style)"
+
+[hostname]
+ssh_only = true
+format = "[@$hostname ](fg:180 bg:238)[](fg:246 bg:238)"
+
+# ── time ──────────────────────────────────────────────────────────────────
+[time]
+disabled = false
+time_format = "%H:%M:%S"
+format = "[ $time ](fg:66 bg:238)"
